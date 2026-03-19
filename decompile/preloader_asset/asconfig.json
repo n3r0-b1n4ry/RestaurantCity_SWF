@@ -1,0 +1,21 @@
+{
+	"config": "air",
+	"compilerOptions": {
+		"source-path": [
+			"src"
+		],
+		"library-path": [
+			"libs"
+		],
+		"output": "bin/preloaderasset.swf",
+		"default-background-color": "#999999",
+		"default-frame-rate": 25,
+		"default-size": {
+			"width": 640,
+			"height": 640
+		},
+		"swf-version": 9
+	},
+	"application": "src/preloaderasset-app.xml",
+	"mainClass": "null"
+}

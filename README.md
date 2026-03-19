@@ -2,15 +2,13 @@
 
 ## Tổng Quan / Overview
 
-**Restaurant City** là một game xã hội nổi tiếng trên Facebook, phát triển bởi **Playfish** (sau thuộc **EA**). Bộ source này chứa game client (Flash/SWF) và toàn bộ dữ liệu cấu hình game dưới dạng XML nén zlib.
+**Game**: Restaurant City (Playfish / EA)  
+**Version**: 0.9.143  
+**Platform**: Adobe Flash (ActionScript 3 / SWF)  
+**Stage**: 760×600 pixels  
+**3D Engine**: Away3D (software renderer)  
 
-| Thông tin | Chi tiết |
-|-----------|---------|
-| **Platform** | Adobe Flash (SWF) |
-| **Nhà phát triển** | Playfish / EA |
-| **Thể loại** | Social Simulation / Restaurant Management |
-| **Ngôn ngữ hỗ trợ** | English |
-| **Thư mục gốc** | [RestaurantCity](file:///.) |
+Bộ source này chứa game client (Flash/SWF) và toàn bộ dữ liệu cấu hình game dưới dạng XML nén zlib. Game client được chia thành **10 module SWF** với tổng cộng **~1,500+ file ActionScript**.
 
 ---
 
@@ -20,7 +18,7 @@
 RestaurantCity/
 └── bin-xml/
     ├── ── SWF Files (Game Client) ──
-    │   ├── Game[1].swf              (1.8 MB) — Game client chính
+    │   ├── Game[1].swf              (1.8 MB) — Client cốt lõi (logic, Away3D, RPC, Facebook API)
     │   ├── GameAssets[1].swf         (6.9 MB) — Asset đồ họa chính (sprites, UI)
     │   ├── GameAssetsStreet[1].swf   (1.1 MB) — Asset cho giao diện phố
     │   ├── GameExtra[1].swf          (4.1 MB) — Asset bổ sung
@@ -68,185 +66,103 @@ RestaurantCity/
 | **Dessert** | Tráng miệng | Cheesecake, Crème Brûlée, Tiramisu |
 | **Drink** | Đồ uống | Green Tea, Milkshake, Cappuccino |
 
-**Mỗi recipe chứa:**
-- `name` — Tên món
-- `ingredients` — Danh sách nguyên liệu cần thiết (2-3 nguyên liệu)
-- `level` — Cấp độ (level 1-10: Simple → Royal)
-- `gp` — Gourmet Points nhận được
-
 **Hệ thống level món ăn:**
-
-| Level | Tên | GP |
-|-------|-----|-----|
-| 1 | Simple | 1.0 |
-| 2 | Standard | 1.2 |
-| 3 | Classic | 1.4 |
-| ... | ... | ... |
-| 10 | Royal | 2.8 |
-
----
+Từ Level 1 (Simple, 1.0 GP) đến Level 10 (Royal, 2.8 GP).
 
 ### 2. 🥕 Ingredient (Nguyên liệu) — `ingredient[1].bin`
-
-**Tổng cộng: ~62 nguyên liệu** với hệ thống độ hiếm:
-
-| Rarity | Nghĩa | Ví dụ |
-|--------|--------|-------|
-| 0 | Phổ biến | Tomato, Rice, Flour, Egg |
-| 1 | Thường | Chicken, Cheese, Potato |
-| 2 | Không phổ biến | Salmon, Olive, Saffron |
-| 3 | Hiếm | Truffle, Lobster |
-
-**Thuộc tính mỗi nguyên liệu:**
-- `name` / `iconName` — Tên và icon
-- `rarity` — Độ hiếm (0-3)
-- `locked` — Có bị khóa không (cần mở bằng cách đặc biệt)
-- `cashIngredient` — Cần Playfish Cash để mua
-
----
+**~62 nguyên liệu** với hệ thống độ hiếm (0-3: Phổ biến đến Hiếm). Hệ thống đánh dấu nguyên liệu cần thiết (truy thu hay khóa, `cashIngredient` mua bằng tiền Playfish).
 
 ### 3. 🏠 Restaurant Items (Vật phẩm nhà hàng) — `restaurant[1].bin`
-
 > [!TIP]
-> File lớn nhất — 722 dòng XML chứa **hàng trăm vật phẩm** chia **15+ nhóm**.
-
-| Nhóm (Group) | Số lượng | Mô tả |
-|--------------|----------|-------|
-| **Wall Decoration** | ~40 items | Tranh, gương, đèn tường, giấy phép kinh doanh, đồng hồ |
-| **Door** | ~25 items | Cửa ra vào các kiểu |
-| **Decor** | ~200+ items | Cây cảnh, bể cá, lò sưởi, bình hoa, đèn, piano, v.v. |
-| **Table** | ~50 items | Bàn gỗ, bàn kính, bàn Trung Hoa, bàn Valentine |
-| **Chair** | ~46 items | Ghế gỗ, ghế sofa, ghế Gothic, ghế theme |
-| **Functional** | ~40 items | Máy game, toilet, bồn rửa, jukebox, tượng đặc biệt |
-| **Floor Tile** | ~55 tiles | Gạch lát sàn các kiểu |
-| **Wallpaper** | ~49 wallpapers | Giấy dán tường |
-| **Kitchen Appliance** | ~14 items | Bếp, tủ lạnh, máy pha đồ uống |
-| **Outdoor** | ~22 items | Cây cối, hoa, bụi cây cho khu vực ngoài trời |
-| **Wall** | 2 items | Tường cơ bản |
-| **Award** | ~45 trophies | Giải thưởng thành tích (Bronze/Silver/Gold) |
-| **Music** | 5 bài | Nhạc nền nhà hàng |
-| **Visit** | 9 events | Sự kiện khi thăm bạn bè (cháy, rò nước, skunk) |
-| **Outside Area** | 7 levels | Mở rộng khu vực ngoài nhà hàng |
-| **Delivery Bike** | 6 loại | Xe giao hàng |
-
-**Đặc điểm vật phẩm:**
-- Một số yêu cầu **Playfish Cash** (tiền thật) thay vì coin
-- Nhiều item có thuộc tính `invisible="true"` — ẩn khỏi shop (event/limited)
-- Item chức năng có `operateTimePercentage` — giảm thời gian chế biến
-- Có hệ thống **event items**: Halloween (Gothic, Pumpkin), Christmas (Festive, Gingerbread, Ice), Valentine (Hearts, Rose), Chinese New Year (Dragon, Tiger)
-
----
+> File dữ liệu lớn nhất — 722 dòng XML cấu hình hàng trăm vật phẩm chia hơn 15+ nhóm (Bàn, Ghế, Nhạc, Phông nền, Decoration, Arcade, v.v.). Mọi sự kiện giao dịch/thăm hỏi được mapping qua đây.
 
 ### 4. 🏗️ Front (Mặt tiền nhà hàng) — `front[1].bin`
-
-**~376 dòng** chứa các vật phẩm trang trí mặt ngoài nhà hàng:
-
-| Loại | Ví dụ |
-|------|-------|
-| Window | Simple Window, Round Window, French Window |
-| Door | Wooden Door, Glass Door, Japanese Door |
-| Roof Tile | Red Tiles, Blue Tiles, Snow Tiles |
-| Wall/Exterior Tile | Brick, Stone, Bamboo, Egyptian |
-| Banner/Sign | Neon Signs, Banners |
-| Outdoor Street | Benches, Lamps, Mailboxes, Trees |
-| Special | Halloween, Christmas, Valentine decorations |
-
----
+**~376 dòng** chứa vật phẩm trang trí ngoại thất như Window, Door, Roof Tile, Billboard...
 
 ### 5. 👤 Avatar (Tùy chỉnh nhân vật) — `avatar[1].bin`
-
-**~288 dòng** với hệ thống tùy chỉnh chi tiết:
-
-| Phần | Loại | Số lượng |
-|------|------|----------|
-| **Pants** | Quần | ~20 kiểu (Jeans, Shorts, Formal..) |
-| **Skirt** | Váy | ~15 kiểu |
-| **Shirt** | Áo | ~25 kiểu |
-| **Hat** | Mũ/Phụ kiện đầu | ~20 kiểu |
-| **Hair** | Kiểu tóc | ~15 kiểu cho cả nam/nữ |
-| **Eyes** | Mắt | ~10 kiểu |
-| **Mouth** | Miệng | ~8 kiểu |
-| **Eyebrows** | Lông mày | ~8 kiểu |
-| **Facial Feature** | Đặc điểm gương mặt | ~5 kiểu (nốt ruồi, tàn nhang) |
-| **Beard** | Râu | ~5 kiểu |
-| **Skin Color** | Màu da | ~10 tông |
-| **Hair Color** | Màu tóc | ~10 tông |
-
----
+Hệ thống quần, áo, kiểu tóc, dáng mắt, màu da,... lên tới ~288 dòng cấu hình.
 
 ### 6. 🎭 Model (Animation 3D) — `model[1].bin`
-
-File **lớn nhất** (800+ dòng) — chứa dữ liệu animation ở định dạng **COLLADA XML**.
-
-**Cấu trúc bone (xương):**
-```
-Bip01 (root)
-├── Bip01_Pelvis
-│   └── Bip01_Spine
-│       ├── Bip01_L_Thigh → L_Calf → L_Foot → L_Toe
-│       ├── Bip01_R_Thigh → R_Calf → R_Foot → R_Toe
-│       └── Bip01_Spine1
-│           ├── Bip01_L_UpperArm → L_Forearm → L_Hand
-│           ├── Bip01_R_UpperArm → R_Forearm → R_Hand
-│           └── Bip01_Head
-```
-
-Sử dụng **Bezier interpolation** cho mượt mà, mỗi bone có transformation matrix theo timeline.
-
----
+File COLLADA XML cho xương và khung (root -> pelvis -> limbs) được thiết kế để Away3D render theo thời gian thực trước khi bake ra sprites 2D.
 
 ### 7. ⚡ Perk (Buff/Perk) — `perk[1].bin`
-
-**~83 dòng** định nghĩa các buff áp dụng cho nhân viên/nhà hàng:
-
-| Loại Perk | Ảnh hưởng | Ví dụ |
-|-----------|-----------|-------|
-| **Employee** | Buff cho nhân viên | Tăng năng lượng, tốc độ dọn dẹp |
-| **Restaurant** | Buff cho nhà hàng | Tăng khách, tăng popularity |
-| **CoinReward** | Buff thu nhập | Tăng coin/phía khách |
-| **DemandReward** | Buff nhu cầu | Mở thêm slot khách |
-
-**Mỗi perk có:**
-- `cost` — Giá (coin hoặc cash)
-- `duration` — Thời gian hiệu lực
-- `type` — Loại buff
-- `text` — Mô tả
-
----
+Định nghĩa buff: buff tăng tốc làm việc của employee, buff nhận xu thưởng, điểm thưởng.
 
 ### 8. 🧠 Quiz (Câu đố ẩm thực) — `quiz[1].bin`
+Danh bạ 80+ câu đố hàng ngày về ẩm thực, thưởng item/chuối nếu giải đố thành công.
 
-**~80 câu hỏi** trắc nghiệm về thực phẩm, mỗi câu 3 đáp án:
-
-| Chủ đề | Ví dụ câu hỏi |
-|--------|---------------|
-| Nguồn gốc món ăn | "Dim Sum originated from which country?" → China |
-| Nguyên liệu | "What is Houmous made from?" → Chick Peas |
-| Kỹ thuật nấu | "To blanch a vegetable means to?" → Boil and cool off quickly |
-| Kiến thức chung | "Which is the most expensive spice?" → Saffron |
-| Nhận diện thực phẩm | "What is this?" (kèm hình) → Leek, Dragon Fruit |
-
-**Reward:** Mỗi câu trả lời đúng → nhận nguyên liệu (hầu hết là "Banana")
+### 9. 🌐 Language (Ngôn ngữ) — `lang_en[1].bin`
+Tất cả các text hiển thị trong game với HTML formatting và tham số truyền vào như `%PlayerName%`.
 
 ---
 
-### 9. 🌐 Language (Ngôn ngữ) — `lang_en[1].bin`
+## Kiến Trúc Nền Tảng & Mã Nguồn (Architecture Deep Dive)
 
-**2,457 dòng** chứa **toàn bộ text hiển thị trong game** bằng tiếng Anh:
+### Entry Point & Game Loop
 
-| Phân loại | Nội dung |
-|-----------|---------|
-| **Level Up Messages** | 25 level, mỗi level một thông báo đặc biệt |
-| **UI Labels** | Nút bấm, tooltip, tiêu đề dialog |
-| **Tutorial** | Hướng dẫn chơi game (5–6 bước) |
-| **Error Messages** | Lỗi kết nối, giao dịch thất bại, v.v. |
-| **Social/Feed** | Tin tức Facebook (share, invite, gift) |
-| **Event Text** | Halloween, Christmas, Valentine, Chinese New Year |
-| **Descriptions** | Mô tả vật phẩm, perk, achievement |
-| **Trading System** | Giao dịch nguyên liệu giữa bạn bè |
-| **Photo System** | Chụp ảnh và đăng lên Facebook album |
+```mermaid
+graph TD
+    A["Engine.as (extends PFEngine)"] -->|ADDED_TO_STAGE| B["init()"]
+    B --> C["Initialize RPC, SocialNetwork, Billing"]
+    B --> D["GameInitLoader"]
+    D --> E["Load SWF assets + XML data"]
+    D --> F["RPC: getServerTime, init, getUserProfile, getAllFriends"]
+    E --> G["onGameInitComplete"]
+    F --> G
+    G --> H["GameWorld.start()"]
+    H --> I["ENTER_FRAME → tick()"]
+    I --> J["GameWorld.tick(dt)"]
+    I --> K["worldContainer.tickBase(dt)"]
+```
 
-**Đặc biệt:** Sử dụng biến template (`%PlayerName%`, `%Level%`, `%DishName%`) và hỗ trợ HTML formatting (`<FONT COLOR=...>`, `<a href=...>`).
+- **Engine.as**: File khởi chạy chính (entry point), kế thừa `PFEngine` (1 dạng singleton `MovieClip`). Quản lý stage, bàn phím và game loop chuẩn của frame.
+- **GameInitLoader.as**: Hệ thống tải song song 7 module SWF, 13 file XML/Binary Data, kết nối Facebook API và RPC, báo `onGameInitComplete` khi xong.
+
+### Core Game State — `GameWorld.as`
+
+Đây là trái tim của game, quản lý toàn bộ các static entities:
+- **Tải CSDL:** `ingredientItemDatabase`, `recipeItemDatabase`, `interiorItemDatabase`, v.v.
+- **Biến Constants:** `MAX_DEMAND` (550), `COST_PER_DISH` (2), thẻ `MAX_OFFLINE_EARNING`.
+- **Level thresholds:** Từ Level 1 (phòng 8x8, 2-3 nhân viên) lên Level 50+ (phòng 19x19, 9 nhân viên max).
+
+### Player Data — `GameUser.as`
+Quản lý profile của user (Coins, Playfish Cash, Gourmet Points, Employees array, Avatar settings, vườn cây). Nó sử dụng `ProtectedInt` để chống hack cho các mốc quan trọng.
+
+---
+
+## Game Subsystems (Các Phân Hệ Nguồn)
+
+### Employee Subsystem (Hệ Thống Nhân Viên)
+- Các file `GameUserEmployee.as`, `ChefActor.as`, `Waitor.as`.
+- Nhân viên có hệ thống chịu mỏi (Fatigue); Max workload là 4 giờ thực.
+- **Đầu Bếp (`ChefActor`)**: Nếu năng lượng >80%, thời gian nấu 1 món là 16s. Nếu năng lượng cạn kiệt (<20%), thời gian làm là 32s.
+- **Phục Vụ (`Waitor`)**: Khi năng lượng tụt, hệ số `moveSpeedY` bị penalty tụt giảm dần và thời gian pha nước/chuyển món tốn nhiều delay frames hơn.
+- Nhà hàng sẽ bị auto-close nếu thiếu 1 Chef hoặc thiếu 1 Waitor.
+
+### Customer State Machine Lifecycle (Vòng Đời Khách Hàng)
+File `Customer.as` lập trình 22 trạng thái FSM (Finite State Machine) chi tiết:
+1. `STATE_WALKING_TO_ENTRANCE`
+2. `STATE_WAITING_TO_SIT` -> Tìm bàn (Sinh cảm xúc `EMOTION_NO_SEAT` nếu kín)
+3. `STATE_DECIDING` -> Check độ sạch của bàn
+4. `STATE_WAITING` -> Đợi waiter (max 10s, nếu lâu sẽ `leaveUnhappy()`)
+5. `STATE_WAITING_FOR_FOOD` -> Cần món (max 120s)
+6. `STATE_EATING` -> Hardcode ăn 25 giây
+7. `STATE_PAYING` -> Thanh toán
+8. `STATE_ON_TOILET` / `STATE_USING_SINK` -> Đi vệ sinh (Roll random)
+9. `STATE_LEAVING` & `STATE_LEFT`
+
+### Garden System (Hệ thống vườn)
+- File `GardenPlot.as`. Gieo hạt tốn 2.000 cash.
+- Lớn hoàn toàn sau 48 giờ. Tuy nhiên mỗi khi mình hoặc bạn bè ghé tưới (`RpcWaterFriendsGarden`), cây sẽ được công thêm "3h wetness" (lên tối đa 9h wetness) nhằm rút ngắn thời gian. Thiết kế này thúc đẩy Social Viral đỉnh cao.
+
+### Pathfinding & Geometry
+- Thuật toán tìm đường dùng A* cơ bản qua hàm `PathFinder.as`.
+- Tính điểm Manhattan metric (Di chuyển dọc tốn 10, di chuyển chéo xiên tốn 14 score).
+
+### Utilities: Anti-Cheat (`ProtectedInt.as`)
+Một trong những giải pháp chống cheat memory injection kinh điển của web game thời điểm đó:
+- Wrap giá trị nguyên cần bảo vệ (tiền, điểm) bằng thuật toán 10 lần LFSR với đa thức `3172090281`.
+- Sinh checksum ngầm khi giá trị thay đổi "hợp lệ". Nếu người dùng dùng phần mềm như Cheat Engine để ghi đè giá trị thô thay vì hàm nội bộ game, checksum sẽ không khớp, logic sẽ ném catch `checksum_mismatch` ép client kết thúc `GameWorld.error()`.
 
 ---
 
@@ -280,41 +196,12 @@ graph TD
 | **Playfish Cash** | Mua bằng tiền thật | Mua item premium, buff đặc biệt |
 | **Gourmet Points** | Nấu ăn, nâng cấp món | Tăng level nhà hàng |
 
-**Bảng giá mở rộng:**
-
-| Khu vực | Giá | Level yêu cầu |
-|---------|-----|---------------|
-| 7×6 | 2,500 coins | Level 10 |
-| 9×8 | 7,500 coins | Level 15 |
-| 11×10 | 16,000 coins | Level 20 |
-| 13×12 | 35,000 coins | Level 25 |
-| 15×14 | 75,000 coins | Level 30 |
-| 17×16 | 155,000 coins | Level 40 |
-| 19×18 | 275,000 coins | Level 50 |
-
 ---
 
 ## Hệ Thống Thành Tích / Awards
 
 **15 hạng mục**, mỗi hạng mục 3 cấp (Bronze / Silver / Gold):
-
-| Hạng mục | Bronze | Silver | Gold |
-|----------|--------|--------|------|
-| Visiting | Tourist | Familiar Face | Socialite |
-| Rating | Estate Agent | Evaluation Expert | Restaurant Critic |
-| Spending | Spending Spree | Shopaholic | Big Spender |
-| Gifting | Charitable Chum | Generous Gifter | Santa Claus |
-| Outdoor Deco | DIY Expert | Exterior Decorator | Grand Architect |
-| Indoor Deco | Modernizer | Feng Shui Expert | Interior Designer |
-| Fashion | Bling! | Trendsetter | Fashion Icon |
-| Trash | Trash Talker | Rubbish Raider | Garbage Guru |
-| Dishes | Classy Cook | Culinary Artist | Gourmet Chef |
-| Trading | Barter Buddy | Sales Sage | Trading Expert |
-| Gardening | Greenskeeper | First-Class Forester | Glorious Gardener |
-| Plates | Head Waiter | Plate Prince | Washing Machine |
-| Toilet | Plumb Role | Pipe Dreams | Drain Fame |
-| Repair | Fixer | Repairman | Master Mechanic |
-| Help | A Friend Indeed | Search And Rescue | Aide Of Honor |
+*Visiting, Rating, Spending, Gifting, Outdoor Deco, Indoor Deco, Fashion, Trash, Dishes, Trading, Gardening, Plates, Toilet, Repair, Help.*
 
 ---
 
@@ -339,18 +226,17 @@ graph TD
 > **Kiến trúc client-server:**
 > - **Client**: Flash SWF files xử lý rendering, UI, gameplay logic
 > - **Data**: XML config files cho game content (được tải từ server)
-> - **Server**: Không có trong source này (chạy trên server EA/Playfish)
+> - **Server**: Không có trong source này (chạy trên server EA/Playfish với mô hình API RPC)
 
 > [!WARNING]
 > **Thiếu trong bộ source:**
-> - Server-side code (game logic phía server)
-> - ActionScript source code (chỉ có SWF đã compile)
-> - Database schema và API endpoints
-> - Cấu hình server và deployment scripts
+> - Server-side code (game logic phía server để handle RPC)
+> - ActionScript source code ở dạng project (chỉ có SWF đã compile, có thể decompile)
+> - Database schema và API endpoints cấu hình đầy đủ.
 
 > [!CAUTION]
 > **Hạn chế về Flash:**
-> Bộ source sử dụng Adobe Flash (SWF), đã ngừng hỗ trợ vào **31/12/2020**. Để chạy game cần Flash Player emulator như **Ruffle** hoặc standalone Flash Player, nhưng khả năng tương thích có thể không hoàn toàn.
+> Bộ source sử dụng Adobe Flash (SWF), đã ngừng hỗ trợ vào **31/12/2020**. Để chạy game cần Flash Player emulator như **Ruffle** hoặc standalone Flash Player. Do file engine sử dụng thư viện Away3D cũ, hiệu năng có thể không mượt nếu không cấu hình giả lập đúng cách.
 
 ---
 
@@ -358,12 +244,10 @@ graph TD
 
 Bộ source này là **data package hoàn chỉnh** của Restaurant City, bao gồm:
 
-- ✅ **Game client** (10 SWF files) — đã compile, không thể chỉnh sửa dễ dàng
-- ✅ **Toàn bộ game content** (11 data files) — có thể mod/chỉnh sửa
-- ✅ **Animation data** — skeletal animation 3D chi tiết
-- ✅ **Localization** — hệ thống đa ngôn ngữ (hiện chỉ có English)
-- ❌ **Không có source code** ActionScript gốc
+- ✅ **Game client** (10 SWF files) — Đã decompile ra kiến trúc ActionScript 3.
+- ✅ **Toàn bộ game content** (11 data files) — Dữ liệu nén có thể mod/chỉnh sửa.
+- ✅ **Hệ thống AI, Network & Utilities** — FSM phức tạp, LFSR anti-cheat, isometric A* grid.
 - ❌ **Không có server** backend
-- ❌ **Không có build system** hoặc development tools
+- ❌ **Không có build system** nguyên bản (cần tái cấu trúc qua Flex SDK nếu muốn compile lại).
 
-Đây là bản snapshot từ client game, phù hợp để **nghiên cứu game design**, **mod dữ liệu**, hoặc **phát triển lại** game dựa trên cấu trúc dữ liệu đã phân tích.
+Đây là kho lưu trữ lịch sử quý giá, một blueprint tuyệt vời để **nghiên cứu game design network**, **mod dữ liệu tái hiện tuổi thơ**, hoặc **viết lại bằng game engine hiện đại** mà không cần phải reverse-engineering gameplay logic từ đầu.

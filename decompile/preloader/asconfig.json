@@ -1,0 +1,21 @@
+{
+	"config": "air",
+	"compilerOptions": {
+		"source-path": [
+			"src"
+		],
+		"library-path": [
+			"libs"
+		],
+		"output": "bin/preloader.swf",
+		"default-background-color": "#ffffff",
+		"default-frame-rate": 25,
+		"default-size": {
+			"width": 760,
+			"height": 760
+		},
+		"swf-version": 9
+	},
+	"application": "src/preloader-app.xml",
+	"mainClass": "com.playfish.games.cooking.Preloader"
+}
